@@ -1,7 +1,7 @@
 namespace cloud_gcp;
 
 import std;
-import .internal.core;
+import .internal.cloud_gcp_core;
 
 struct TokenDecision {
     ok:         bool = false,
@@ -18,7 +18,7 @@ fn gcp_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn get_access_token(sa_email: const u8[:], scope: const u8[:], now_ts: i64, cached_exp: i64, ttl: i64) -> TokenDecision {
-    if !core::valid_sa_email(sa_email) {
+    if !cloud_gcp_core::valid_sa_email(sa_email) {
         return TokenDecision { ok: false, rc: 1, .. };
     }
     if scope.len == 0 || now_ts < 0 || ttl <= 0 || ttl > 3600 {

@@ -1,4 +1,4 @@
-namespace core;
+namespace cloud_gcp_core;
 
 import std;
 
