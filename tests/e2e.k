@@ -12,5 +12,9 @@ fn main() {
     let bad = cloud_gcp::get_access_token("user@gmail.com", "s", 100, 200, 600);
     assert(!bad.ok && bad.rc == 1);
     assert(cloud_gcp::gcp_diagnostic(bad.rc) == "invalid_service_account_email");
+    assert(cloud_gcp::gcp_diagnostic(2) == "invalid_scope_or_lifetime");
+    assert(cloud_gcp::gcp_diagnostic(99) == "unknown_error");
+    let e2 = cloud_gcp::get_access_token(sa, "", 1000, 1500, 3600);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
