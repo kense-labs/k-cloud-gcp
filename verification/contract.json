@@ -1,0 +1,8 @@
+{
+  "scope": "GCP 服务账户 OAuth2 令牌签发与缓存刷新决策器，校验服务账户邮箱域名、作用域非空与生命周期（<=3600s），在过期窗内自动触发刷新。",
+  "domain": "服务账户格式、作用域、当前时间与令牌过期时间共 32 组令牌签发决策。",
+  "mutant": [
+    "    let needs_refresh = now_ts + skew >= cached_exp;",
+    "    let needs_refresh = now_ts > cached_exp;"
+  ]
+}
