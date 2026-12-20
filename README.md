@@ -1,6 +1,6 @@
 # k-cloud-gcp
 
-K0988 · 服务账户适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0988 · 服务账户适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 GCP 服务账户 OAuth2 令牌签发与缓存刷新决策器，校验服务账户邮箱域名、作用域非空与生命周期（<=3600s），在过期窗内自动触发刷新。
 
@@ -11,7 +11,7 @@ GCP 服务账户 OAuth2 令牌签发与缓存刷新决策器，校验服务账�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cloud_gcp;`：
 
 ```sh
-k add kense-labs/k-cloud-gcp --version "^0.1.0"
+k add kense-labs/k-cloud-gcp --version "^0.1.1"
 k lock
 k audit
 ```
